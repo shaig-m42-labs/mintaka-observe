@@ -1,0 +1,11 @@
+groups:
+  - name: orion-local
+    rules:
+      - alert: OrionServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Orion service target is down"
+          description: "Prometheus target {{ $labels.instance }} in job {{ $labels.job }} is not reachable."
